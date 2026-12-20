@@ -1,0 +1,12 @@
+Press Space on a paper to cycle its decision: Pass → Desk reject → Discuss.
+Enter opens a paper; Enter again opens the evidence of a criterion or reference.
+Space on a criterion records your manual outcome: OK / Violation / Doubtful.
+Space on a flagged reference records your validation: Real / Hallucinated / …
+n adds a note to the selected paper, criterion or reference.
+p opens the PDF in your local viewer.
+e writes the xlsx/CSV with all your decisions.
+f filters the queue: problems, FLAG only, undecided, decided.
+s cycles the sort order, S reverses it.
+Rules and keyword lists live in the profile (Config › General): edit it and press r to re-run.
+Nothing leaves this machine except the reference titles sent by hallucinator.
+Tab hides the activity panel.

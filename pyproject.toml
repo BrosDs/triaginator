@@ -1,0 +1,34 @@
+[project]
+name = "triaginator"
+version = "2.0.0"
+description = "Desk-rejection helper for program chairs: it flags, the chairs decide (inspired by hallucinator)"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pymupdf>=1.24", "openpyxl>=3.1", "textual>=0.80"]
+
+[project.scripts]
+triaginator-cli = "triaginator.cli:main"
+triaginator-tui = "triaginator.tui.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/triaginator"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E741"]  # long lines: only strings, which the formatter leaves alone
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

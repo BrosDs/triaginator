@@ -1,0 +1,141 @@
+# triaginator profile: EXAMPLE
+#
+# This profile only shows the format: its rules are generic and its keyword lists are deliberately
+# minimal. Make your own for your conference, and keep it private: lists that are published can be
+# used to dodge the filters.
+#
+#   triaginator-cli --dump-profile example > ~/myconf/myconf.toml
+#   triaginator-cli --init-config --profile ~/myconf/myconf.toml   # make it the default
+#
+# A profile holds what changes from one conference to another:
+#   [conference] [layout] [[categories]]  the CFP rules (page limits, prefixes, format)
+#   [prefix] [scope] [blind] ...          the keyword/regex lists the filters are built from
+#   [[required_sections]]                 section titles that must be present
+#
+# Each list entry is a Python regex (https://docs.python.org/3/library/re.html); the entries of a
+# list are ORed together. Write them as TOML literal strings, 'like\bthis', so backslashes need no
+# escaping; use '''…''' for a pattern that contains an apostrophe.
+# Matching is case-insensitive unless the comment of the list says otherwise.
+#
+# For "*_headings" lists, write only the title text: the tool adds the optional section number
+# ("4.", "4.2", "A.") and anchors the pattern to a whole line.
+#
+# Changing a profile invalidates the cache: on the next run every paper is re-analysed
+# (hallucinator is not re-run).
+
+# --------------------------------------------------------------------------------------------
+[conference]
+name = "Example Conference"
+criteria = "the chairs' desk-rejection criteria"   # shown in the xlsx Legend
+topic = "topic"              # used in the "Out of scope" evidence: "<n> topic terms"
+
+# --------------------------------------------------------------------------------------------
+[layout]
+# Sizes in points (72 pt = 1 in).
+description = "2 columns, 10pt, 7×9 in text block, Letter 8.5×11 in"
+page_size = [612, 792]       # Letter 8.5×11 in (A4 = [595, 842])
+page_name = "Letter"         # name used in the evidence
+text_block = [504, 648]      # 7×9 in
+tolerance = 12               # pt of tolerance on the text block
+body_font = [9.5, 11]        # body font size outside this range → issue
+columns = 2                  # 2: single-column papers are reported; 1: no column check
+
+# --------------------------------------------------------------------------------------------
+# Categories, from the CFP. Exactly one has no prefix (the default category).
+#   prefix      title prefix, as in "Short: ..." ("" = no prefix)
+#   pages       page limit
+#   count       "body": pages before the References (refs/appendices excluded); "total": all pages
+#   over_limit  outcome over the limit: "FLAG" or "CHECK"
+#   blind       anonymity required (double-blind check)
+#   contrib     technical-contribution check: "full", "short" (fewer words expected) or "none"
+[[categories]]
+name = "Regular"
+prefix = ""
+pages = 12
+count = "body"
+over_limit = "FLAG"
+blind = true
+contrib = "full"
+
+[[categories]]
+name = "Short"
+prefix = "Short"
+pages = 6
+count = "body"
+over_limit = "FLAG"
+blind = true
+contrib = "short"
+
+[[categories]]
+name = "Poster"
+prefix = "Poster"
+pages = 2
+count = "total"
+over_limit = "FLAG"
+blind = false
+contrib = "none"
+
+# --------------------------------------------------------------------------------------------
+[prefix]
+# Prefixes that are not allowed or almost right (checked after the valid ones) → FLAG
+wrong_prefixes = ['Position Paper', 'Extended Abstract']
+
+# --------------------------------------------------------------------------------------------
+[scope]
+# Terms of the conference topic: their density in title, abstract and body decides "Out of scope"
+topic_terms = ['security', 'privacy', 'attack\w*']
+
+# --------------------------------------------------------------------------------------------
+[blind]
+# Affiliations before the abstract (case-sensitive)
+affiliations = ['University', 'Institute']
+# Placeholders of a correctly anonymised paper (not a violation)
+anonymous_markers = ['Anonymous']
+# Self-references in the first person
+self_references = ['our (?:previous|prior) work']
+# Code hosting sites (the tool appends /<path>)
+code_hosts = ['github\.com']
+# Anonymous repository services (not a violation)
+anonymous_repos = ['anonymous\.4open\.science']
+# Acknowledgments sections
+acknowledgments_headings = ['Acknowledg(?:e)?ments?']
+# Funding statements
+funding = ['funded by']
+
+# --------------------------------------------------------------------------------------------
+[contrib]
+# Evaluation/results section headings
+eval_headings = ['Evaluation', 'Results']
+
+# --------------------------------------------------------------------------------------------
+[residue]
+# Text left over from generative-AI tools: strong → FLAG, weak → CHECK
+strong = ['as an AI language model']
+weak = ['\?\?\?']
+# Instructions aimed at LLM-based reviewers
+injection = ['ignore (?:all )?previous instructions']
+# Words that make hidden (white or tiny) text suspicious
+hidden_suspicious = ['instruction']
+
+# --------------------------------------------------------------------------------------------
+[quality]
+# Unresolved references/citations as LaTeX renders them: ?? (\ref), [?] (\cite), (?) (natbib)
+broken_refs = [
+    '(?<!\?)\?\?(?!\?)',
+    '\[(?:[\s\d,;–-]*\?)+[\s\d,;–-]*\]',
+    '\(\s*\?(?:\s*[,;]\s*\?)*\s*\)',
+]
+
+# --------------------------------------------------------------------------------------------
+# Section titles that must be present: one criterion (column) each.
+#   key       identifier (letters, digits, _)
+#   name      column name
+#   headings  regexes of the accepted titles (numbered or not, on their own line or run-in)
+#   where     "body" (before the References) or "anywhere"
+#   missing   outcome if absent: "CHECK" or "FLAG"
+[[required_sections]]
+key = "ethics"
+name = "Ethics section"
+headings = ['Ethic\w*(?: Considerations?)?']
+where = "anywhere"
+missing = "CHECK"
