@@ -321,7 +321,7 @@ on its own.
 ## Development
 
 ```bash
-git clone https://github.com/<owner>/triaginator && cd triaginator
+git clone https://github.com/BrosDs/triaginator && cd triaginator
 uv run triaginator-cli --help      # runs from the working tree
 uv run --group dev pytest              # tests (synthetic PDFs, generated on the fly)
 uv run --group dev ruff check . && uv run --group dev ruff format --check .
