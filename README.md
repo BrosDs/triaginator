@@ -26,6 +26,12 @@ leaves the machine (as most conferences' review guidelines require). The only ex
 the **reference titles** over the network (OpenAlex, S2, arXiv, CrossRef…). With `--no-hallucinator`
 nothing leaves the machine.
 
+![Queue screen: one row per paper, with the outcome counts and the chair's decision](docs/queue.png)
+
+![Paper screen: the outcome of each criterion, with its evidence](docs/paper.png)
+
+*`triaginator-tui` on synthetic papers, with the `example` profile.*
+
 ## Install
 
 Like hallucinator, it is installed once per machine, and the commands end up on the `PATH`
